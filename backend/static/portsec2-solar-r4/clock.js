@@ -1,0 +1,1 @@
+'use strict';function tick(){var t=document.getElementById('clock');var n=new Date();t.textContent=n.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false});t.dateTime=n.toISOString();}tick();setInterval(tick,1000);

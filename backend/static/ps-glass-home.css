@@ -1,0 +1,29 @@
+body.portsec-cyber .card,
+body.actions91-main.portsec-cyber.actions91-nexus-v7 .card,
+html.ice-r22 .card,
+html.ice-r22 .panel,
+html.ice-r22 .table-wrap{background:rgba(14,2,28,.46)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;border-color:rgba(212,122,255,.45)!important}
+body.actions91-main .cyber-command-bar,
+body.actions91-main form#searchForm,
+body.actions91-main .nexus-empty-state,
+body.portsec-cyber form,
+body.portsec-cyber .summary,
+html.ice-r22 .ice-r22-native-form,
+html.ice-r22 .ice-r22-empty{background:rgba(16,4,34,.42)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;border-color:rgba(200,75,255,.38)!important}
+body.portsec-cyber table,
+body.actions91-main.actions91-nexus-v7 table,
+html.ice-r22 table{background:rgba(8,0,20,.38)!important;backdrop-filter:blur(6px)!important}
+body.portsec-cyber th,
+body.actions91-main.actions91-nexus-v7 th,
+html.ice-r22 th{background:rgba(95,12,165,.42)!important;color:#f7d8ff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+body.portsec-cyber td,
+body.actions91-main.actions91-nexus-v7 td,
+html.ice-r22 td{background:rgba(10,0,22,.26)!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+body.portsec-cyber .diagnostics-cell,
+body.portsec-cyber .diagnostics-panel,
+body.portsec-cyber details,
+body.portsec-cyber pre{background:rgba(10,0,22,.54)!important;backdrop-filter:blur(8px)!important}
+body.portsec-cyber select,
+body.portsec-cyber input,
+body.actions91-main form#searchForm select,
+body.actions91-main form#searchForm input{background:rgba(12,2,26,.56)!important;color:#f6eaff!important;border-color:rgba(212,122,255,.55)!important}

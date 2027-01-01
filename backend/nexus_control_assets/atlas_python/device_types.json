@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "router",
+    "name": "Маршрутизатор",
+    "code": "RTR",
+    "color": "#74dce5",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "switch",
+    "name": "Коммутатор",
+    "code": "SW",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "core",
+    "name": "Ядро сети",
+    "code": "CORE",
+    "color": "#b0a4ef",
+    "icon": "core",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"9\" width=\"38\" height=\"13\" rx=\"3\"/><rect x=\"5\" y=\"26\" width=\"38\" height=\"13\" rx=\"3\"/><path d=\"M10 15h4m4 0h4m4 0h4m4 0h4M10 32h4m4 0h4m4 0h4m4 0h4\"/>"
+  },
+  {
+    "id": "firewall",
+    "name": "Межсетевой экран",
+    "code": "FW",
+    "color": "#f2b46c",
+    "icon": "firewall",
+    "family": "Безопасность",
+    "shape": "<path d=\"M6 12h36v26H6zM6 21h36M6 30h36M18 12v9m12-9v9m-12 0v9m12 0v8\"/><path d=\"M24 7l3 5-3 5-3-5z\"/>"
+  },
+  {
+    "id": "server",
+    "name": "Сервер",
+    "code": "SRV",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "wifi",
+    "name": "Точка Wi-Fi",
+    "code": "AP",
+    "color": "#78dbb4",
+    "icon": "wifi",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M7 20c10-10 24-10 34 0M13 26c6-6 16-6 22 0M19 32c3-3 7-3 10 0\"/><circle cx=\"24\" cy=\"37\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "storage",
+    "name": "NAS / СХД",
+    "code": "NAS",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "camera",
+    "name": "IP-камера",
+    "code": "CAM",
+    "color": "#85cfed",
+    "icon": "camera",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M6 14l23-8 7 15-22 9zM31 24l8 8m-13-2 9 8h8M10 33h12\"/><circle cx=\"13\" cy=\"20\" r=\"3\"/>"
+  },
+  {
+    "id": "phone",
+    "name": "IP-телефон",
+    "code": "PHONE",
+    "color": "#82dfc9",
+    "icon": "phone",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M11 9h26v31H11zM15 15h18v9H15zM15 29h3m4 0h3m4 0h3m-17 6h3m4 0h3m4 0h3\"/><path d=\"M6 10c0 4 1 7 4 10l4-5\"/>"
+  },
+  {
+    "id": "ups",
+    "name": "ИБП",
+    "code": "UPS",
+    "color": "#f0c176",
+    "icon": "ups",
+    "family": "Питание и среда ЦОД",
+    "shape": "<rect x=\"11\" y=\"9\" width=\"26\" height=\"34\" rx=\"3\"/><path d=\"M21 13l-6 13h8l-3 14 13-19h-8l3-8\"/>"
+  },
+  {
+    "id": "cloud",
+    "name": "WAN / Интернет",
+    "code": "WAN",
+    "color": "#91baed",
+    "icon": "cloud",
+    "family": "Маршрутизация",
+    "shape": "<path d=\"M13 36h25c11-2 7-17-3-16-2-11-19-13-23-3C1 18 1 34 13 36z\"/>"
+  },
+  {
+    "id": "client",
+    "name": "Компьютер",
+    "code": "PC",
+    "color": "#b3b8e9",
+    "icon": "client",
+    "family": "Телефония, видео и периферия",
+    "shape": "<rect x=\"6\" y=\"9\" width=\"28\" height=\"23\" rx=\"2\"/><path d=\"M20 32v8m-9 0h18M38 13h6v28h-6zm2 23h2\"/>"
+  },
+  {
+    "id": "text",
+    "name": "Надпись",
+    "code": "TXT",
+    "color": "#bdcfde",
+    "icon": "text",
+    "family": "Надписи",
+    "shape": "<path d=\"M7 12h34M24 12v28m-11-5h22\"/>"
+  },
+  {
+    "id": "generic",
+    "name": "Объект / другой тип",
+    "code": "OBJ",
+    "color": "#c9d7e6",
+    "icon": "generic",
+    "family": "Другие",
+    "shape": "<rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"5\"/><path d=\"M16 18h16M16 25h16M16 32h10\"/>"
+  },
+  {
+    "id": "vlan_segment",
+    "name": "VLAN — логический сегмент",
+    "code": "VLAN",
+    "color": "#d5adff",
+    "icon": "vlan",
+    "family": "VLAN и логические сегменты",
+    "shape": "<path d=\"M5 12l19-9 19 9-19 9zM5 24l19 10 19-10M5 33l19 10 19-10\"/><path d=\"M24 21v13M5 12v12M43 12v12\"/><circle cx=\"24\" cy=\"10\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "svi_interface",
+    "name": "SVI — интерфейс VLAN",
+    "code": "SVI",
+    "color": "#a9a4fa",
+    "icon": "vlan",
+    "family": "VLAN и логические сегменты",
+    "shape": "<path d=\"M5 12l19-9 19 9-19 9zM5 24l19 10 19-10M5 33l19 10 19-10\"/><path d=\"M24 21v13M5 12v12M43 12v12\"/><circle cx=\"24\" cy=\"10\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "edge_router",
+    "name": "Пограничный маршрутизатор",
+    "code": "EDGE",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "core_router",
+    "name": "Магистральный маршрутизатор",
+    "code": "B-RTR",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "pe_router",
+    "name": "PE-маршрутизатор",
+    "code": "PE",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "cpe_router",
+    "name": "Абонентский CPE",
+    "code": "CPE",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "sdwan",
+    "name": "SD-WAN-шлюз",
+    "code": "SDWAN",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "vpn_gateway",
+    "name": "VPN-шлюз",
+    "code": "VPN",
+    "color": "#78dce9",
+    "icon": "shield",
+    "family": "Маршрутизация",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "vpn_concentrator",
+    "name": "VPN-концентратор",
+    "code": "VPNC",
+    "color": "#78dce9",
+    "icon": "shield",
+    "family": "Маршрутизация",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "bgp_router",
+    "name": "BGP-маршрутизатор",
+    "code": "BGP",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "l3_gateway",
+    "name": "L3-шлюз",
+    "code": "L3",
+    "color": "#78dce9",
+    "icon": "router",
+    "family": "Маршрутизация",
+    "shape": "<ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"12\"/><path d=\"M7 24v7c0 7 34 7 34 0v-7M14 18l7 0m-3-3 3 3-3 3m16 9h-7m3-3-3 3 3 3M29 17l5-4m-2 0h2v3M18 31l-5 4m1-4-1 4 4-1\"/>"
+  },
+  {
+    "id": "cellular_router",
+    "name": "4G/5G-маршрутизатор",
+    "code": "LTE",
+    "color": "#78dce9",
+    "icon": "modem",
+    "family": "Маршрутизация",
+    "shape": "<rect x=\"5\" y=\"18\" width=\"38\" height=\"20\" rx=\"4\"/><path d=\"M13 18V8m22 10V8M11 29h5m6 0h5m6 0h5\"/>"
+  },
+  {
+    "id": "modem",
+    "name": "Модем",
+    "code": "MODEM",
+    "color": "#78dce9",
+    "icon": "modem",
+    "family": "Маршрутизация",
+    "shape": "<rect x=\"5\" y=\"18\" width=\"38\" height=\"20\" rx=\"4\"/><path d=\"M13 18V8m22 10V8M11 29h5m6 0h5m6 0h5\"/>"
+  },
+  {
+    "id": "internet_gateway",
+    "name": "Интернет-шлюз",
+    "code": "INET",
+    "color": "#78dce9",
+    "icon": "cloud",
+    "family": "Маршрутизация",
+    "shape": "<path d=\"M13 36h25c11-2 7-17-3-16-2-11-19-13-23-3C1 18 1 34 13 36z\"/>"
+  },
+  {
+    "id": "access_switch",
+    "name": "Коммутатор доступа",
+    "code": "ACC",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "distribution_switch",
+    "name": "Коммутатор распределения",
+    "code": "DIST",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "spine_switch",
+    "name": "Spine-коммутатор",
+    "code": "SPINE",
+    "color": "#6ed4ed",
+    "icon": "core",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"9\" width=\"38\" height=\"13\" rx=\"3\"/><rect x=\"5\" y=\"26\" width=\"38\" height=\"13\" rx=\"3\"/><path d=\"M10 15h4m4 0h4m4 0h4m4 0h4M10 32h4m4 0h4m4 0h4m4 0h4\"/>"
+  },
+  {
+    "id": "leaf_switch",
+    "name": "Leaf-коммутатор",
+    "code": "LEAF",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "tor_switch",
+    "name": "ToR-коммутатор",
+    "code": "TOR",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "poe_switch",
+    "name": "PoE-коммутатор",
+    "code": "POE",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "industrial_switch",
+    "name": "Промышленный коммутатор",
+    "code": "IND",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "mgmt_switch",
+    "name": "Коммутатор управления",
+    "code": "MGMT",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "aggregation_switch",
+    "name": "Агрегационный коммутатор",
+    "code": "AGG",
+    "color": "#6ed4ed",
+    "icon": "core",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"9\" width=\"38\" height=\"13\" rx=\"3\"/><rect x=\"5\" y=\"26\" width=\"38\" height=\"13\" rx=\"3\"/><path d=\"M10 15h4m4 0h4m4 0h4m4 0h4M10 32h4m4 0h4m4 0h4m4 0h4\"/>"
+  },
+  {
+    "id": "chassis_switch",
+    "name": "Шасси коммутатора",
+    "code": "CHASSIS",
+    "color": "#6ed4ed",
+    "icon": "rack",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"11\" y=\"4\" width=\"26\" height=\"40\" rx=\"3\"/><path d=\"M15 12h18M15 21h18M15 30h18M15 39h18\"/><circle cx=\"18\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"18\" r=\"1\" fill=\"currentColor\"/>"
+  },
+  {
+    "id": "kvm_switch",
+    "name": "KVM-переключатель",
+    "code": "KVM",
+    "color": "#6ed4ed",
+    "icon": "switch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "patch_panel",
+    "name": "Патч-панель медная",
+    "code": "PATCH",
+    "color": "#6ed4ed",
+    "icon": "patch",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"4\" y=\"15\" width=\"40\" height=\"19\" rx=\"2\"/><path d=\"M10 20v8m6-8v8m6-8v8m6-8v8m6-8v8m6-8v8\"/>"
+  },
+  {
+    "id": "fiber_patch_panel",
+    "name": "Оптическая патч-панель",
+    "code": "ODF",
+    "color": "#6ed4ed",
+    "icon": "fiber",
+    "family": "Коммутация и стойки",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "rack",
+    "name": "Сетевая стойка",
+    "code": "RACK",
+    "color": "#6ed4ed",
+    "icon": "rack",
+    "family": "Коммутация и стойки",
+    "shape": "<rect x=\"11\" y=\"4\" width=\"26\" height=\"40\" rx=\"3\"/><path d=\"M15 12h18M15 21h18M15 30h18M15 39h18\"/><circle cx=\"18\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"18\" r=\"1\" fill=\"currentColor\"/>"
+  },
+  {
+    "id": "sfp_transceiver",
+    "name": "SFP/SFP+ модуль",
+    "code": "SFP",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "qsfp_transceiver",
+    "name": "QSFP-модуль",
+    "code": "QSFP",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "media_converter",
+    "name": "Медиаконвертер",
+    "code": "MEDIA",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "fiber_mux",
+    "name": "Оптический мультиплексор",
+    "code": "MUX",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "dwdm",
+    "name": "DWDM-мультиплексор",
+    "code": "DWDM",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "otn",
+    "name": "OTN-коммутатор",
+    "code": "OTN",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "olt",
+    "name": "GPON OLT",
+    "code": "OLT",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "ont",
+    "name": "GPON ONT/ONU",
+    "code": "ONT",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "fc_switch",
+    "name": "Fibre Channel switch",
+    "code": "FC",
+    "color": "#72c8ed",
+    "icon": "switch",
+    "family": "Оптические сети",
+    "shape": "<rect x=\"5\" y=\"15\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M9 20h30M10 28h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5zm8 0h5v3h-5z\"/>"
+  },
+  {
+    "id": "optical_amplifier",
+    "name": "Оптический усилитель",
+    "code": "EDFA",
+    "color": "#72c8ed",
+    "icon": "fiber",
+    "family": "Оптические сети",
+    "shape": "<path d=\"M6 8C8 30 20 13 24 24S40 40 42 12\"/><path d=\"M6 34C12 14 24 36 42 16\"/><circle cx=\"6\" cy=\"8\" r=\"3\"/><circle cx=\"42\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+    "id": "ngfw",
+    "name": "NGFW",
+    "code": "NGFW",
+    "color": "#f2b46c",
+    "icon": "firewall",
+    "family": "Безопасность",
+    "shape": "<path d=\"M6 12h36v26H6zM6 21h36M6 30h36M18 12v9m12-9v9m-12 0v9m12 0v8\"/><path d=\"M24 7l3 5-3 5-3-5z\"/>"
+  },
+  {
+    "id": "utm",
+    "name": "UTM-шлюз",
+    "code": "UTM",
+    "color": "#f2b46c",
+    "icon": "firewall",
+    "family": "Безопасность",
+    "shape": "<path d=\"M6 12h36v26H6zM6 21h36M6 30h36M18 12v9m12-9v9m-12 0v9m12 0v8\"/><path d=\"M24 7l3 5-3 5-3-5z\"/>"
+  },
+  {
+    "id": "waf",
+    "name": "WAF",
+    "code": "WAF",
+    "color": "#f2b46c",
+    "icon": "shield",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "ids",
+    "name": "Детектор вторжений IDS",
+    "code": "IDS",
+    "color": "#f2b46c",
+    "icon": "shield",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "ips",
+    "name": "Система IPS",
+    "code": "IPS",
+    "color": "#f2b46c",
+    "icon": "shield",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "proxy",
+    "name": "Прокси-сервер",
+    "code": "PROXY",
+    "color": "#f2b46c",
+    "icon": "server",
+    "family": "Безопасность",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "reverse_proxy",
+    "name": "Обратный прокси",
+    "code": "R-PXY",
+    "color": "#f2b46c",
+    "icon": "server",
+    "family": "Безопасность",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "nac",
+    "name": "NAC-контроллер",
+    "code": "NAC",
+    "color": "#f2b46c",
+    "icon": "shield",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "radius",
+    "name": "RADIUS/TACACS+",
+    "code": "AAA",
+    "color": "#f2b46c",
+    "icon": "server",
+    "family": "Безопасность",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "bastion",
+    "name": "Бастион/Jump host",
+    "code": "BAST",
+    "color": "#f2b46c",
+    "icon": "server",
+    "family": "Безопасность",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "ddos",
+    "name": "Anti-DDoS",
+    "code": "DDOS",
+    "color": "#f2b46c",
+    "icon": "shield",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "siem",
+    "name": "SIEM",
+    "code": "SIEM",
+    "color": "#f2b46c",
+    "icon": "server",
+    "family": "Безопасность",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "ndr",
+    "name": "NDR-сенсор",
+    "code": "NDR",
+    "color": "#f2b46c",
+    "icon": "sensor",
+    "family": "Безопасность",
+    "shape": "<circle cx=\"24\" cy=\"23\" r=\"5\"/><path d=\"M13 10a18 18 0 0 0 0 26m22-26a18 18 0 0 1 0 26M8 5a27 27 0 0 0 0 36M40 5a27 27 0 0 1 0 36\"/>"
+  },
+  {
+    "id": "pam",
+    "name": "PAM-шлюз",
+    "code": "PAM",
+    "color": "#f2b46c",
+    "icon": "shield",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "load_balancer",
+    "name": "Балансировщик нагрузки",
+    "code": "LB",
+    "color": "#f2b46c",
+    "icon": "balance",
+    "family": "Безопасность",
+    "shape": "<path d=\"M24 4v38M7 14h34M11 14l-7 14h14zm26 0L30 28h14zM13 42h22\"/>"
+  },
+  {
+    "id": "wifi_controller",
+    "name": "Wi-Fi контроллер",
+    "code": "WLC",
+    "color": "#78dbb4",
+    "icon": "wifi",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M7 20c10-10 24-10 34 0M13 26c6-6 16-6 22 0M19 32c3-3 7-3 10 0\"/><circle cx=\"24\" cy=\"37\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "wifi6_ap",
+    "name": "Точка Wi-Fi 6/7",
+    "code": "AP6",
+    "color": "#78dbb4",
+    "icon": "wifi",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M7 20c10-10 24-10 34 0M13 26c6-6 16-6 22 0M19 32c3-3 7-3 10 0\"/><circle cx=\"24\" cy=\"37\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "outdoor_ap",
+    "name": "Уличная точка Wi-Fi",
+    "code": "AP-OUT",
+    "color": "#78dbb4",
+    "icon": "wifi",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M7 20c10-10 24-10 34 0M13 26c6-6 16-6 22 0M19 32c3-3 7-3 10 0\"/><circle cx=\"24\" cy=\"37\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "wifi_bridge",
+    "name": "Радиомост PtP",
+    "code": "PTP",
+    "color": "#78dbb4",
+    "icon": "antenna",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M24 9v34m-10 0h20M24 9l-8 27h16zM12 15a17 17 0 0 1 0 22m24-22a17 17 0 0 1 0 22\"/>"
+  },
+  {
+    "id": "mesh_node",
+    "name": "Mesh-узел",
+    "code": "MESH",
+    "color": "#78dbb4",
+    "icon": "wifi",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M7 20c10-10 24-10 34 0M13 26c6-6 16-6 22 0M19 32c3-3 7-3 10 0\"/><circle cx=\"24\" cy=\"37\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>"
+  },
+  {
+    "id": "lte_base",
+    "name": "Базовая станция LTE/5G",
+    "code": "BTS",
+    "color": "#78dbb4",
+    "icon": "antenna",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M24 9v34m-10 0h20M24 9l-8 27h16zM12 15a17 17 0 0 1 0 22m24-22a17 17 0 0 1 0 22\"/>"
+  },
+  {
+    "id": "antenna",
+    "name": "Антенна",
+    "code": "ANT",
+    "color": "#78dbb4",
+    "icon": "antenna",
+    "family": "Беспроводная сеть",
+    "shape": "<path d=\"M24 9v34m-10 0h20M24 9l-8 27h16zM12 15a17 17 0 0 1 0 22m24-22a17 17 0 0 1 0 22\"/>"
+  },
+  {
+    "id": "rack_server",
+    "name": "Стоечный сервер",
+    "code": "R-SRV",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "blade_server",
+    "name": "Blade-сервер",
+    "code": "BLADE",
+    "color": "#86bbef",
+    "icon": "rack",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"11\" y=\"4\" width=\"26\" height=\"40\" rx=\"3\"/><path d=\"M15 12h18M15 21h18M15 30h18M15 39h18\"/><circle cx=\"18\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"18\" r=\"1\" fill=\"currentColor\"/>"
+  },
+  {
+    "id": "hypervisor",
+    "name": "Гипервизор",
+    "code": "HV",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "virtual_machine",
+    "name": "Виртуальная машина",
+    "code": "VM",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "container_host",
+    "name": "Хост контейнеров",
+    "code": "CTR",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "kubernetes_node",
+    "name": "Узел Kubernetes",
+    "code": "K8S",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "gpu_server",
+    "name": "GPU-сервер",
+    "code": "GPU",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "backup_server",
+    "name": "Сервер резервирования",
+    "code": "BACK",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "dns_server",
+    "name": "DNS-сервер",
+    "code": "DNS",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "dhcp_server",
+    "name": "DHCP-сервер",
+    "code": "DHCP",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "ntp_server",
+    "name": "NTP-сервер",
+    "code": "NTP",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "monitoring_server",
+    "name": "Мониторинг/NMS",
+    "code": "NMS",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "syslog_server",
+    "name": "Сервер логирования",
+    "code": "LOG",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "web_server",
+    "name": "Web-сервер",
+    "code": "WEB",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "mail_server",
+    "name": "Почтовый сервер",
+    "code": "SMTP",
+    "color": "#86bbef",
+    "icon": "server",
+    "family": "Серверы и виртуализация",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "san",
+    "name": "SAN-массив",
+    "code": "SAN",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "nas_storage",
+    "name": "NAS-массив",
+    "code": "NAS+",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "object_storage",
+    "name": "Объектное хранилище",
+    "code": "S3",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "all_flash",
+    "name": "All-Flash СХД",
+    "code": "AFA",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "backup_appliance",
+    "name": "Backup Appliance",
+    "code": "BKP",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "tape_library",
+    "name": "Ленточная библиотека",
+    "code": "TAPE",
+    "color": "#c59fe8",
+    "icon": "storage",
+    "family": "Системы хранения",
+    "shape": "<ellipse cx=\"24\" cy=\"11\" rx=\"16\" ry=\"6\"/><path d=\"M8 11v13c0 8 32 8 32 0V11M8 24v13c0 8 32 8 32 0V24M8 25c0 8 32 8 32 0\"/>"
+  },
+  {
+    "id": "pdu",
+    "name": "Блок PDU",
+    "code": "PDU",
+    "color": "#f0c176",
+    "icon": "pdu",
+    "family": "Питание и среда ЦОД",
+    "shape": "<rect x=\"12\" y=\"4\" width=\"24\" height=\"40\" rx=\"3\"/><circle cx=\"24\" cy=\"12\" r=\"4\"/><circle cx=\"24\" cy=\"24\" r=\"4\"/><circle cx=\"24\" cy=\"36\" r=\"4\"/>"
+  },
+  {
+    "id": "smart_pdu",
+    "name": "Управляемый PDU",
+    "code": "IP-PDU",
+    "color": "#f0c176",
+    "icon": "pdu",
+    "family": "Питание и среда ЦОД",
+    "shape": "<rect x=\"12\" y=\"4\" width=\"24\" height=\"40\" rx=\"3\"/><circle cx=\"24\" cy=\"12\" r=\"4\"/><circle cx=\"24\" cy=\"24\" r=\"4\"/><circle cx=\"24\" cy=\"36\" r=\"4\"/>"
+  },
+  {
+    "id": "ats",
+    "name": "АВР / ATS",
+    "code": "ATS",
+    "color": "#f0c176",
+    "icon": "pdu",
+    "family": "Питание и среда ЦОД",
+    "shape": "<rect x=\"12\" y=\"4\" width=\"24\" height=\"40\" rx=\"3\"/><circle cx=\"24\" cy=\"12\" r=\"4\"/><circle cx=\"24\" cy=\"24\" r=\"4\"/><circle cx=\"24\" cy=\"36\" r=\"4\"/>"
+  },
+  {
+    "id": "generator",
+    "name": "Дизель-генератор",
+    "code": "DGU",
+    "color": "#f0c176",
+    "icon": "ups",
+    "family": "Питание и среда ЦОД",
+    "shape": "<rect x=\"11\" y=\"9\" width=\"26\" height=\"34\" rx=\"3\"/><path d=\"M21 13l-6 13h8l-3 14 13-19h-8l3-8\"/>"
+  },
+  {
+    "id": "power_supply",
+    "name": "Блок питания",
+    "code": "PSU",
+    "color": "#f0c176",
+    "icon": "ups",
+    "family": "Питание и среда ЦОД",
+    "shape": "<rect x=\"11\" y=\"9\" width=\"26\" height=\"34\" rx=\"3\"/><path d=\"M21 13l-6 13h8l-3 14 13-19h-8l3-8\"/>"
+  },
+  {
+    "id": "cooling",
+    "name": "Кондиционер/CRAC",
+    "code": "CRAC",
+    "color": "#f0c176",
+    "icon": "cooling",
+    "family": "Питание и среда ЦОД",
+    "shape": "<circle cx=\"24\" cy=\"24\" r=\"5\"/><path d=\"M24 19c-10-20-22-8-12 3l7 2M29 24c20-10 8-22-3-12l-2 7M24 29c10 20 22 8 12-3l-7-2M19 24C-1 34 11 46 22 36l2-7\"/>"
+  },
+  {
+    "id": "climate_sensor",
+    "name": "Датчик температуры",
+    "code": "TEMP",
+    "color": "#f0c176",
+    "icon": "sensor",
+    "family": "Питание и среда ЦОД",
+    "shape": "<circle cx=\"24\" cy=\"23\" r=\"5\"/><path d=\"M13 10a18 18 0 0 0 0 26m22-26a18 18 0 0 1 0 26M8 5a27 27 0 0 0 0 36M40 5a27 27 0 0 1 0 36\"/>"
+  },
+  {
+    "id": "rack_sensor",
+    "name": "Датчик стойки",
+    "code": "R-SENS",
+    "color": "#f0c176",
+    "icon": "sensor",
+    "family": "Питание и среда ЦОД",
+    "shape": "<circle cx=\"24\" cy=\"23\" r=\"5\"/><path d=\"M13 10a18 18 0 0 0 0 26m22-26a18 18 0 0 1 0 26M8 5a27 27 0 0 0 0 36M40 5a27 27 0 0 1 0 36\"/>"
+  },
+  {
+    "id": "ip_pbx",
+    "name": "IP-АТС",
+    "code": "PBX",
+    "color": "#86d5dd",
+    "icon": "phone",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M11 9h26v31H11zM15 15h18v9H15zM15 29h3m4 0h3m4 0h3m-17 6h3m4 0h3m4 0h3\"/><path d=\"M6 10c0 4 1 7 4 10l4-5\"/>"
+  },
+  {
+    "id": "sip_gateway",
+    "name": "SIP-шлюз",
+    "code": "SIP",
+    "color": "#86d5dd",
+    "icon": "phone",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M11 9h26v31H11zM15 15h18v9H15zM15 29h3m4 0h3m4 0h3m-17 6h3m4 0h3m4 0h3\"/><path d=\"M6 10c0 4 1 7 4 10l4-5\"/>"
+  },
+  {
+    "id": "ip_intercom",
+    "name": "IP-домофон",
+    "code": "DOOR",
+    "color": "#86d5dd",
+    "icon": "phone",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M11 9h26v31H11zM15 15h18v9H15zM15 29h3m4 0h3m4 0h3m-17 6h3m4 0h3m4 0h3\"/><path d=\"M6 10c0 4 1 7 4 10l4-5\"/>"
+  },
+  {
+    "id": "nvr",
+    "name": "Видеорегистратор NVR",
+    "code": "NVR",
+    "color": "#86d5dd",
+    "icon": "server",
+    "family": "Телефония, видео и периферия",
+    "shape": "<rect x=\"9\" y=\"6\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"11\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"11\" rx=\"2\"/><path d=\"M14 11h4m-4 13h4m-4 13h4m11-26h5m-5 13h5m-5 13h5\"/>"
+  },
+  {
+    "id": "video_encoder",
+    "name": "Видеоэнкодер",
+    "code": "ENC",
+    "color": "#86d5dd",
+    "icon": "camera",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M6 14l23-8 7 15-22 9zM31 24l8 8m-13-2 9 8h8M10 33h12\"/><circle cx=\"13\" cy=\"20\" r=\"3\"/>"
+  },
+  {
+    "id": "door_controller",
+    "name": "СКУД-контроллер",
+    "code": "ACS",
+    "color": "#86d5dd",
+    "icon": "shield",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M24 4L40 11v12c0 11-7 17-16 21C15 40 8 34 8 23V11z\"/><path d=\"M17 23l5 5 10-11\"/>"
+  },
+  {
+    "id": "printer",
+    "name": "Сетевой принтер",
+    "code": "PRN",
+    "color": "#86d5dd",
+    "icon": "printer",
+    "family": "Телефония, видео и периферия",
+    "shape": "<rect x=\"10\" y=\"5\" width=\"28\" height=\"14\"/><rect x=\"5\" y=\"18\" width=\"38\" height=\"19\" rx=\"4\"/><path d=\"M12 31h24v12H12zM35 25h3\"/>"
+  },
+  {
+    "id": "thin_client",
+    "name": "Тонкий клиент",
+    "code": "THIN",
+    "color": "#86d5dd",
+    "icon": "client",
+    "family": "Телефония, видео и периферия",
+    "shape": "<rect x=\"6\" y=\"9\" width=\"28\" height=\"23\" rx=\"2\"/><path d=\"M20 32v8m-9 0h18M38 13h6v28h-6zm2 23h2\"/>"
+  },
+  {
+    "id": "laptop",
+    "name": "Ноутбук",
+    "code": "LAP",
+    "color": "#86d5dd",
+    "icon": "client",
+    "family": "Телефония, видео и периферия",
+    "shape": "<rect x=\"6\" y=\"9\" width=\"28\" height=\"23\" rx=\"2\"/><path d=\"M20 32v8m-9 0h18M38 13h6v28h-6zm2 23h2\"/>"
+  },
+  {
+    "id": "iot_gateway",
+    "name": "IoT-шлюз",
+    "code": "IOT",
+    "color": "#86d5dd",
+    "icon": "sensor",
+    "family": "Телефония, видео и периферия",
+    "shape": "<circle cx=\"24\" cy=\"23\" r=\"5\"/><path d=\"M13 10a18 18 0 0 0 0 26m22-26a18 18 0 0 1 0 26M8 5a27 27 0 0 0 0 36M40 5a27 27 0 0 1 0 36\"/>"
+  },
+  {
+    "id": "industrial_plc",
+    "name": "ПЛК/PLC",
+    "code": "PLC",
+    "color": "#86d5dd",
+    "icon": "sensor",
+    "family": "Телефония, видео и периферия",
+    "shape": "<circle cx=\"24\" cy=\"23\" r=\"5\"/><path d=\"M13 10a18 18 0 0 0 0 26m22-26a18 18 0 0 1 0 26M8 5a27 27 0 0 0 0 36M40 5a27 27 0 0 1 0 36\"/>"
+  },
+  {
+    "id": "ip_speaker",
+    "name": "IP-громкоговоритель",
+    "code": "SPK",
+    "color": "#86d5dd",
+    "icon": "phone",
+    "family": "Телефония, видео и периферия",
+    "shape": "<path d=\"M11 9h26v31H11zM15 15h18v9H15zM15 29h3m4 0h3m4 0h3m-17 6h3m4 0h3m4 0h3\"/><path d=\"M6 10c0 4 1 7 4 10l4-5\"/>"
+  }
+]

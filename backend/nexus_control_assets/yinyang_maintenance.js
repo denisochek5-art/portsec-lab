@@ -1,0 +1,2 @@
+'use strict';
+const f=document.getElementById('legacy-login');f.onsubmit=async e=>{e.preventDefault();const p=document.getElementById('legacy-result');try{const r=await fetch('/api/nexus-control/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(!r.ok)throw Error('Вход не выполнен');f.reset();location.assign(new URLSearchParams(location.search).get('next')==='gojo'?'/nexus-control/gojo':'/nexus-control/maintenance');}catch(x){p.textContent=x.message;}};

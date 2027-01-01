@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXUS TREE</title>
+<style>
+:root{
+  color-scheme:dark;
+  --ui-scale:1;
+  --bg:#031c20;
+  --glass-menu:transparent;
+  --glass-panel:transparent;
+  --glass-ctrl:transparent;
+  --glass-ctrl-hover:rgba(46,230,197,.16);
+  --glass-viewer:transparent;
+  --glass-viewer-solid:rgba(2,14,18,.86);
+  --line:rgba(136,255,236,.40);
+  --line-soft:rgba(136,255,236,.24);
+  --line-guide:rgba(136,255,236,.28);
+  --mint:#88ffec;
+  --teal:#2ee6c5;
+  --text:#f0fffc;
+  --muted:#b4e6df;
+  --warn:#ffdc82;
+  --lock:#ffa3a3;
+  --hover:rgba(46,230,197,.14);
+  --tshadow:0 1px 2px rgba(0,0,0,1),0 0 7px rgba(0,0,0,.96),0 0 16px rgba(0,0,0,.78);
+}
+*{box-sizing:border-box}
+html{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-size:16.5px;
+  font-size:clamp(16.25px,0.34vw + 0.44vh + 8.45px,24.7px);
+  font-family:"Segoe UI","DejaVu Sans",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  height:100vh;
+  height:100dvh;
+  padding:12px;
+  padding:clamp(8px,1.1vmin,20px);
+  background:transparent;
+  color:var(--text);
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  left:0;
+  z-index:0;
+  pointer-events:none;
+  background:var(--bg) url("/static/portsec2-solar-r4/nexus_tree_bg.webp") center center/cover no-repeat;
+}
+.shell{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:100%;
+  height:100%;
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  gap:clamp(7px,0.95vh,14px);
+}
+.topbar{
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  gap:clamp(8px,0.9vw,16px);
+  padding:10px 16px;
+  padding:clamp(8px,0.95vh,14px) clamp(12px,1.3vw,20px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:transparent;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:clamp(8px,0.85vw,14px);
+  min-width:0;
+  flex:1 1 260px;
+}
+.dot{
+  width:13px;
+  height:13px;
+  width:0.72em;
+  height:0.72em;
+  min-width:11px;
+  min-height:11px;
+  border-radius:50%;
+  background:rgba(46,230,197,.25);
+  border:2px solid var(--mint);
+  box-shadow:0 0 12px var(--teal),0 0 0 4px rgba(46,230,197,.16);
+  flex:0 0 auto;
+}
+.brand-text{min-width:0}
+.kicker{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:11px;
+  font-size:calc(0.68rem * var(--ui-scale));
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mint);
+  text-shadow:var(--tshadow);
+  line-height:1.1;
+}
+.brand h1{
+  margin:2px 0 0;
+  font-size:24px;
+  font-size:calc(1.32rem * var(--ui-scale));
+  line-height:1.12;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--text);
+  text-shadow:var(--tshadow);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.brand h1 span{
+  color:var(--mint);
+  font-weight:400;
+}
+.brand .sub{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.76rem * var(--ui-scale));
+  color:var(--muted);
+  text-shadow:var(--tshadow);
+  margin-top:2px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.nav-right{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:clamp(6px,0.55vw,10px);
+}
+.stat{
+  padding:0.32em 0.68em;
+  border:1px solid var(--line-soft);
+  border-radius:10px;
+  background:var(--glass-ctrl);
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.76rem * var(--ui-scale));
+  color:var(--mint);
+  text-shadow:var(--tshadow);
+  white-space:nowrap;
+}
+.stat strong{color:#fff}
+.unlock-bar{
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:clamp(6px,0.55vw,10px);
+  padding:clamp(6px,0.7vh,10px) clamp(10px,1.1vw,16px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:transparent;
+}
+.unlock-bar.active{
+  border-color:rgba(136,255,236,.72);
+  box-shadow:0 0 14px rgba(46,230,197,.22);
+}
+.unlock-label{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.76rem * var(--ui-scale));
+  color:var(--mint);
+  text-shadow:var(--tshadow);
+  white-space:nowrap;
+}
+.unlock-input{
+  flex:1 1 220px;
+  min-width:170px;
+  min-height:2.25em;
+  padding:0.28em 0.75em;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:transparent;
+  color:var(--text);
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:14px;
+  font-size:calc(0.80rem * var(--ui-scale));
+  text-shadow:var(--tshadow);
+  outline:none;
+}
+.unlock-input:focus{
+  border-color:var(--mint);
+  box-shadow:0 0 0 2px rgba(136,255,236,.30);
+}
+.unlock-timer{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.78rem * var(--ui-scale));
+  color:var(--warn);
+  text-shadow:var(--tshadow);
+  white-space:nowrap;
+}
+.unlock-bar.active .unlock-timer{color:var(--mint)}
+.unlock-msg{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:12px;
+  font-size:calc(0.72rem * var(--ui-scale));
+  color:var(--lock);
+  text-shadow:var(--tshadow);
+}
+.controls{
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:clamp(6px,0.55vw,10px);
+  padding:clamp(7px,0.8vh,12px) clamp(10px,1.1vw,16px);
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:transparent;
+}
+.search-wrap{
+  flex:1 1 240px;
+  min-width:170px;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.search-ico{
+  position:absolute;
+  left:0.65em;
+  width:1em;
+  height:1em;
+  color:var(--mint);
+  pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.9));
+}
+.search{
+  width:100%;
+  min-height:2.35em;
+  padding:0.32em 0.75em 0.32em 2.15em;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--glass-ctrl);
+  color:var(--text);
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:15px;
+  font-size:calc(0.84rem * var(--ui-scale));
+  text-shadow:var(--tshadow);
+  outline:none;
+}
+.search::placeholder{color:rgba(224,255,250,.80)}
+.search:focus{
+  border-color:var(--mint);
+  background:transparent;
+  box-shadow:0 0 0 2px rgba(136,255,236,.30);
+}
+.btn,.home-link{
+  min-height:2.35em;
+  padding:0.34em 0.8em;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--glass-ctrl);
+  color:var(--text);
+  font-family:"Segoe UI","DejaVu Sans",Arial,sans-serif;
+  font-weight:600;
+  font-size:14px;
+  font-size:calc(0.80rem * var(--ui-scale));
+  letter-spacing:.02em;
+  text-shadow:var(--tshadow);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.btn:hover,.home-link:hover{
+  background:var(--glass-ctrl-hover);
+  border-color:var(--mint);
+  box-shadow:0 0 12px rgba(46,230,197,.22);
+}
+.btn.active{
+  background:rgba(46,230,197,.18);
+  border-color:var(--mint);
+  color:#fff;
+  box-shadow:0 0 12px rgba(46,230,197,.28);
+}
+.btn.primary{
+  background:transparent;
+  border-color:var(--mint);
+  box-shadow:0 0 10px rgba(46,230,197,.22);
+}
+.scale-group{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--glass-ctrl);
+}
+.scale-group .btn{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  padding:0.34em 0.58em;
+  min-width:2.1em;
+  box-shadow:none;
+}
+.scale-group .btn:hover{background:var(--glass-ctrl-hover)}
+.scale-group .scale-val{
+  border-left:1px solid var(--line-soft);
+  border-right:1px solid var(--line-soft);
+  min-width:3.5em;
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  color:var(--mint);
+}
+.tree-card{
+  flex:1 1 0;
+  min-height:0;
+  width:100%;
+  padding:clamp(8px,0.9vw,16px) clamp(10px,1.1vw,18px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:transparent;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.state{
+  padding:2.4rem 1rem;
+  text-align:center;
+  color:var(--muted);
+  text-shadow:var(--tshadow);
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:16px;
+  font-size:calc(0.95rem * var(--ui-scale));
+}
+.state.err{color:var(--lock)}
+.notice{
+  margin-bottom:0.65em;
+  padding:0.48em 0.85em;
+  border-radius:8px;
+  background:transparent;
+  border:1px solid rgba(255,220,130,.38);
+  border-left:3px solid var(--warn);
+  color:var(--warn);
+  text-shadow:var(--tshadow);
+  font-size:14px;
+  font-size:calc(0.84rem * var(--ui-scale));
+}
+ul.tree{
+  list-style:none;
+  margin:0;
+  padding:0;
+  width:100%;
+}
+ul.tree ul{
+  list-style:none;
+  margin:0;
+  padding-left:clamp(12px,1.2vw,26px);
+  border-left:1px dashed var(--line-guide);
+  margin-left:0.62em;
+}
+.row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:clamp(8px,0.9vw,18px);
+  padding:0.28em 0.52em;
+  border-radius:8px;
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:16px;
+  font-size:calc(0.95rem * var(--ui-scale));
+  line-height:1.36;
+  text-shadow:var(--tshadow);
+  width:100%;
+  cursor:pointer;
+  transition:background .12s;
+}
+.row:hover{background:var(--hover)}
+.row.dir{user-select:none}
+.name-cell{
+  display:flex;
+  align-items:center;
+  gap:0.42em;
+  min-width:0;
+  overflow:hidden;
+}
+.twisty{
+  width:0.95em;
+  text-align:center;
+  color:var(--mint);
+  font-size:0.86em;
+  flex:0 0 auto;
+}
+.icon-svg{
+  width:1.05em;
+  height:1.05em;
+  flex:0 0 auto;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.9));
+}
+.icon-dir{color:#9bf7e8}
+.icon-file{color:#d3fff7}
+.icon-py{color:#6ee7ff}
+.icon-web{color:#a8ff9e}
+.icon-cfg{color:#ffd875}
+.icon-sym{color:#ffcb6b}
+.icon-lock{color:#ffa0a0}
+.label{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.row.dir .label{color:#f4fffd;font-weight:700}
+.row.file .label{color:#e6fffb}
+.row.symlink .label{color:var(--warn)}
+.row.backup .label{color:#c0dbd6;font-style:italic}
+.badge{
+  padding:0.06em 0.45em;
+  border-radius:6px;
+  font-size:0.74em;
+  border:1px solid var(--line-soft);
+  color:#e2fff9;
+  background:transparent;
+  flex:0 0 auto;
+  white-space:nowrap;
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
+}
+.badge.lock{border-color:rgba(255,155,155,.65);color:var(--lock);background:transparent}
+.badge.err{border-color:rgba(255,213,120,.5);color:var(--warn)}
+.badge.ext-py{color:#96f2ff;border-color:rgba(120,235,255,.45)}
+.badge.ext-web{color:#baff9e;border-color:rgba(168,255,158,.42)}
+.badge.ext-cfg{color:#ffe08a;border-color:rgba(255,216,117,.45)}
+.badge.ext-sh{color:#7dffba;border-color:rgba(125,255,186,.45)}
+.badge.ext-bin{color:#e0caff;border-color:rgba(210,175,255,.40)}
+.meta-size,.meta-date{
+  font-size:0.78em;
+  color:var(--muted);
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.meta-size{min-width:6.2em}
+.meta-date{min-width:9.8em}
+.footer{
+  flex:0 0 auto;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  padding:4px 10px;
+  border:1px solid rgba(126,252,230,.18);
+  border-radius:10px;
+  background:var(--glass-menu);
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.75rem * var(--ui-scale));
+  color:#d9faf4;
+  text-shadow:var(--tshadow);
+}
+mark{
+  background:rgba(46,230,197,.42);
+  color:#fff;
+  padding:0 2px;
+  border-radius:3px;
+}
+
+body.viewer-open{overflow:hidden}
+body.viewer-open .shell{visibility:hidden;pointer-events:none}
+
+/* File Viewer Modal */
+.viewer-backdrop{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  left:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(8px,1.5vmin,24px);
+  background:transparent;
+}
+.viewer-backdrop[hidden]{display:none}
+.viewer-dialog{
+  width:100%;
+  max-width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  border:1px solid rgba(136,255,236,.44);
+  border-radius:16px;
+  background:transparent;
+  overflow:hidden;
+}
+.viewer-dialog.solid{
+  background:var(--glass-viewer-solid);
+}
+.viewer-head{
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 12px;
+  padding:10px 16px;
+  border-bottom:1px solid var(--line-soft);
+  background:transparent;
+}
+.viewer-title-box{
+  min-width:0;
+  flex:1 1 260px;
+}
+.viewer-name{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:18px;
+  font-size:calc(1.02rem * var(--ui-scale));
+  font-weight:700;
+  color:#fff;
+  text-shadow:var(--tshadow);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.viewer-meta{
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.76rem * var(--ui-scale));
+  color:var(--mint);
+  text-shadow:var(--tshadow);
+  margin-top:2px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.viewer-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+}
+.viewer-banner{
+  flex:0 0 auto;
+  padding:0.42em 1em;
+  border-bottom:1px solid rgba(255,216,117,.28);
+  background:transparent;
+  color:var(--warn);
+  text-shadow:var(--tshadow);
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:13px;
+  font-size:calc(0.78rem * var(--ui-scale));
+}
+.viewer-banner[hidden]{display:none}
+.viewer-body{
+  flex:1 1 0;
+  min-height:0;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:12px 14px;
+}
+.code-grid{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  column-gap:14px;
+  font-family:"DejaVu Sans Mono",Consolas,"Liberation Mono",monospace;
+  font-size:15px;
+  font-size:calc(0.88rem * var(--ui-scale));
+  line-height:1.45;
+  text-shadow:var(--tshadow);
+}
+.code-grid.wrap{
+  grid-template-columns:minmax(0,1fr);
+}
+.code-grid.wrap .viewer-nums{display:none}
+.viewer-nums{
+  margin:0;
+  padding:0 10px 0 0;
+  border-right:1px solid var(--line-soft);
+  text-align:right;
+  color:rgba(136,255,236,.78);
+  user-select:none;
+  white-space:pre;
+  font-family:inherit;
+  font-size:inherit;
+  line-height:inherit;
+}
+.viewer-text{
+  margin:0;
+  padding:0;
+  color:#f2fffc;
+  white-space:pre;
+  font-family:inherit;
+  font-size:inherit;
+  line-height:inherit;
+  tab-size:4;
+}
+.code-grid.wrap .viewer-text{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.viewer-status{
+  padding:2.2rem 1rem;
+  text-align:center;
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:16px;
+  font-size:calc(0.95rem * var(--ui-scale));
+  color:var(--muted);
+  text-shadow:var(--tshadow);
+}
+.viewer-status.err{color:var(--lock)}
+
+@media(max-width:960px){
+  .meta-date{display:none}
+  .meta-size{min-width:5.2em}
+}
+@media(max-width:720px),(max-height:520px){
+  body{
+    height:auto;
+    min-height:100vh;
+    min-height:100svh;
+  }
+  .shell{
+    height:auto;
+    min-height:0;
+  }
+  .tree-card{
+    flex:1 0 auto;
+    min-height:52vh;
+    overflow:visible;
+  }
+  .label{
+    white-space:normal;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  .name-cell{
+    flex-wrap:wrap;
+    align-items:baseline;
+  }
+  .row{
+    padding:0.42em 0.42em;
+    align-items:flex-start;
+  }
+}
+@media(max-width:520px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .meta-size{min-width:0;font-size:0.74em}
+  .topbar{align-items:flex-start}
+  .btn,.home-link{flex:1 1 auto}
+  .scale-group{flex:0 0 auto}
+  .scale-group .btn{flex:0 0 auto}
+  .stat{flex:1 1 auto;text-align:center}
+  .brand h1{white-space:normal}
+}
+</style>
+
+<style>/* ROOM5_WHITE_NEON */
+body, .tree, .tree-label, .tree-node, .file-name, .dir-name, .title, h1, h2, h3, input, button { color: #ffffff !important; text-shadow: 0 0 6px rgba(255,255,255,0.85), 0 0 16px rgba(220,245,255,0.55) !important; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="brand-text">
+        <div class="kicker">PORTSEC // ROOM 05</div>
+        <h1>NEXUS TREE <span>// ДЕРЕВО КОДА</span></h1>
+        <div class="sub" id="rootPath">/opt/portsec</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="stat">Папок: <strong id="statDirs">—</strong></span>
+      <span class="stat">Файлов: <strong id="statFiles">—</strong></span>
+      <span class="stat">Объём: <strong id="statSize">—</strong></span>
+      <a class="home-link" href="/" title="На главную">← Главная</a>
+    </div>
+  </header>
+
+  <section class="unlock-bar" id="unlockBar" aria-label="Ключ доступа на 1 час">
+    <span class="unlock-label" id="unlockLabel">ДОСТУП: БАЗОВЫЙ (1Ч)</span>
+    <input class="unlock-input" id="unlockInput" type="password" placeholder="Введи новый ключ комнаты №5 (открывает всё на 1 час)…" autocomplete="off">
+    <button class="btn primary" id="unlockBtn" type="button">Открыть на 1ч</button>
+    <button class="btn" id="lockBtn" type="button" hidden>Сбросить</button>
+    <span class="unlock-timer" id="unlockTimer"></span>
+    <span class="unlock-msg" id="unlockMsg" role="status"></span>
+  </section>
+
+  <section class="controls" aria-label="Управление деревом">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+      <input class="search" id="searchInput" type="search" placeholder="Поиск по имени или пути…" autocomplete="off">
+    </div>
+    <button class="btn" id="toggleBackups" type="button" aria-pressed="false">Скрыть бэкапы</button>
+    <button class="btn" id="toggleCache" type="button" aria-pressed="false">Скрыть кэш</button>
+    <button class="btn" id="expandAll" type="button">Развернуть</button>
+    <button class="btn" id="collapseAll" type="button">Свернуть</button>
+    <button class="btn primary" id="refreshBtn" type="button">Обновить</button>
+    <div class="scale-group" role="group" aria-label="Размер шрифта">
+      <button class="btn" id="scaleDown" type="button" title="Уменьшить шрифт">A−</button>
+      <button class="btn scale-val" id="scaleReset" type="button" title="Сбросить масштаб (база +30%)">100%</button>
+      <button class="btn" id="scaleUp" type="button" title="Увеличить шрифт">A+</button>
+    </div>
+  </section>
+
+  <main class="tree-card" id="treeCard">
+    <div class="state" id="statusMsg">Читаю реальную структуру каталогов сервера…</div>
+  </main>
+
+  <footer class="footer">
+    <span id="metaInfo">Нажми на файл, чтобы открыть его содержимое</span>
+    <span id="updatedAt">—</span>
+  </footer>
+</div>
+
+<div class="viewer-backdrop" id="viewerBackdrop" hidden>
+  <div class="viewer-dialog" id="viewerDialog" role="dialog" aria-modal="true" aria-labelledby="viewerName">
+    <div class="viewer-head">
+      <div class="viewer-title-box">
+        <div class="viewer-name" id="viewerName">—</div>
+        <div class="viewer-meta" id="viewerMeta">—</div>
+      </div>
+      <div class="viewer-actions">
+        <button class="btn" id="viewerCopy" type="button">Копировать</button>
+        <button class="btn" id="viewerWrap" type="button" aria-pressed="false">Перенос</button>
+        <button class="btn" id="viewerBg" type="button" aria-pressed="false">Темнее</button>
+        <button class="btn primary" id="viewerClose" type="button">Закрыть ×</button>
+      </div>
+    </div>
+    <div class="viewer-banner" id="viewerBanner" hidden></div>
+    <div class="viewer-body" id="viewerBody">
+      <div class="viewer-status">Загрузка файла…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SCALE_KEY = "room5_code_tree_scale_v2";
+  var MIN_SCALE = 0.70;
+  var MAX_SCALE = 1.50;
+  var SCALE_STEP = 0.10;
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  var state = {
+    data: null,
+    hideBackups: false,
+    hideCache: false,
+    query: "",
+    expanded: {},
+    scale: 1,
+    currentContent: "",
+    wrap: false,
+    solidBg: false
+  };
+
+  var el = {
+    rootPath: document.getElementById("rootPath"),
+    statDirs: document.getElementById("statDirs"),
+    statFiles: document.getElementById("statFiles"),
+    statSize: document.getElementById("statSize"),
+    searchInput: document.getElementById("searchInput"),
+    toggleBackups: document.getElementById("toggleBackups"),
+    toggleCache: document.getElementById("toggleCache"),
+    expandAll: document.getElementById("expandAll"),
+    collapseAll: document.getElementById("collapseAll"),
+    refreshBtn: document.getElementById("refreshBtn"),
+    scaleDown: document.getElementById("scaleDown"),
+    scaleReset: document.getElementById("scaleReset"),
+    scaleUp: document.getElementById("scaleUp"),
+    treeCard: document.getElementById("treeCard"),
+    metaInfo: document.getElementById("metaInfo"),
+    updatedAt: document.getElementById("updatedAt"),
+    viewerBackdrop: document.getElementById("viewerBackdrop"),
+    viewerDialog: document.getElementById("viewerDialog"),
+    viewerName: document.getElementById("viewerName"),
+    viewerMeta: document.getElementById("viewerMeta"),
+    viewerBanner: document.getElementById("viewerBanner"),
+    viewerBody: document.getElementById("viewerBody"),
+    viewerCopy: document.getElementById("viewerCopy"),
+    viewerWrap: document.getElementById("viewerWrap"),
+    viewerBg: document.getElementById("viewerBg"),
+    viewerClose: document.getElementById("viewerClose")
+  };
+
+  function applyScale(val){
+    var num = Number(val);
+    if (!isFinite(num)) num = 1;
+    num = Math.round(Math.max(MIN_SCALE, Math.min(MAX_SCALE, num)) * 100) / 100;
+    state.scale = num;
+    document.documentElement.style.setProperty("--ui-scale", String(num));
+    el.scaleReset.textContent = String(Math.round(num * 100)) + "%";
+    try {
+      window.localStorage.setItem(SCALE_KEY, String(num));
+    } catch (e) {}
+  }
+
+  try {
+    var savedScale = window.localStorage.getItem(SCALE_KEY);
+    if (savedScale !== null) applyScale(savedScale);
+  } catch (e) {}
+
+  function fmtBytes(n){
+    if (!n || n <= 0) return "0 Б";
+    var units = ["Б", "КБ", "МБ", "ГБ"];
+    var idx = 0;
+    var val = Number(n);
+    while (val >= 1024 && idx < units.length - 1){
+      val /= 1024;
+      idx += 1;
+    }
+    return (idx === 0 ? Math.round(val) : val.toFixed(1)) + " " + units[idx];
+  }
+
+  function makeIcon(kind, cls){
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("class", "icon-svg " + cls);
+    svg.setAttribute("aria-hidden", "true");
+
+    function p(d){
+      var elp = document.createElementNS(SVG_NS, "path");
+      elp.setAttribute("d", d);
+      svg.appendChild(elp);
+    }
+    if (kind === "dir-open"){
+      p("M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3z");
+      p("M3 10h18l-1.5 8a2 2 0 0 1-2 1.6H6.5a2 2 0 0 1-2-1.6z");
+    } else if (kind === "dir"){
+      p("M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z");
+    } else if (kind === "lock"){
+      p("M6 11h12v9H6z");
+      p("M8 11V8a4 4 0 0 1 8 0v3");
+    } else if (kind === "symlink"){
+      p("M7 17L17 7");
+      p("M9 7h8v8");
+    } else {
+      p("M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z");
+      p("M14 2v6h6");
+    }
+    return svg;
+  }
+
+  function makeHighlighted(text, q){
+    var frag = document.createDocumentFragment();
+    if (!q){
+      frag.appendChild(document.createTextNode(text));
+      return frag;
+    }
+    var low = text.toLowerCase();
+    var pos = 0;
+    while (true){
+      var idx = low.indexOf(q, pos);
+      if (idx === -1){
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        break;
+      }
+      if (idx > pos){
+        frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+      }
+      var m = document.createElement("mark");
+      m.textContent = text.slice(idx, idx + q.length);
+      frag.appendChild(m);
+      pos = idx + q.length;
+    }
+    return frag;
+  }
+
+  function nodeMatches(node, q){
+    if (!q) return true;
+    var selfMatch = (node.name || "").toLowerCase().indexOf(q) !== -1 ||
+                    (node.path || "").toLowerCase().indexOf(q) !== -1;
+    if (node.type !== "dir") return selfMatch;
+    if (selfMatch) return true;
+    var ch = node.children || [];
+    for (var i = 0; i < ch.length; i++){
+      if (nodeMatches(ch[i], q)) return true;
+    }
+    return false;
+  }
+
+  function extClass(ext){
+    if (ext === "py") return "ext-py";
+    if (ext === "js" || ext === "html" || ext === "htm" || ext === "css") return "ext-web";
+    if (ext === "json" || ext === "yml" || ext === "yaml" || ext === "toml" || ext === "ini") return "ext-cfg";
+    if (ext === "sh" || ext === "bash") return "ext-sh";
+    if (ext === "webp" || ext === "png" || ext === "jpg" || ext === "jpeg" || ext === "zip") return "ext-bin";
+    return "";
+  }
+
+  function fileIconClass(node){
+    if (node.sensitive) return "icon-lock";
+    if (node.ext === "py") return "icon-py";
+    if (node.ext === "js" || node.ext === "html" || node.ext === "css") return "icon-web";
+    if (node.ext === "json" || node.ext === "yml" || node.ext === "yaml") return "icon-cfg";
+    return "icon-file";
+  }
+
+  function copyText(value){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(value);
+    }
+    var area = document.createElement("textarea");
+    area.value = value;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+    } catch (e) {}
+    area.remove();
+    return Promise.resolve();
+  }
+
+  function openFileViewer(node){
+    state.currentContent = "";
+    el.viewerCopy.disabled = true;
+    el.viewerCopy.textContent = "Копировать";
+    el.viewerName.textContent = node.name || node.path;
+    el.viewerMeta.textContent = node.path + " · " + (node.type === "symlink" ? "symlink" : fmtBytes(node.size));
+    el.viewerBanner.hidden = true;
+    el.viewerBanner.textContent = "";
+    el.viewerBody.textContent = "";
+    var loading = document.createElement("div");
+    loading.className = "viewer-status";
+    loading.textContent = "Загружаю файл…";
+    el.viewerBody.appendChild(loading);
+    el.viewerBackdrop.hidden = false;
+    document.body.classList.add("viewer-open");
+    el.viewerClose.focus();
+
+    if (node.type === "symlink"){
+      loading.className = "viewer-status err";
+      loading.textContent = "Символическая ссылка: переход и чтение отключены.";
+      return;
+    }
+
+    var url = "/api/code-tree/file?path=" + encodeURIComponent(node.path);
+    fetch(url, {credentials: "same-origin", cache: "no-store"})
+      .then(function(resp){
+        return resp.json().then(function(body){
+          return {status: resp.status, ok: resp.ok, body: body};
+        }).catch(function(){
+          return {status: resp.status, ok: false, body: {error: "Ошибка ответа HTTP " + resp.status}};
+        });
+      })
+      .then(function(res){
+        el.viewerBody.textContent = "";
+        if (!res.ok || !res.body || !res.body.ok){
+          var msg = document.createElement("div");
+          msg.className = "viewer-status err";
+          msg.textContent = (res.body && res.body.error) || ("Не удалось открыть файл (HTTP " + res.status + ")");
+          el.viewerBody.appendChild(msg);
+          return;
+        }
+        var d = res.body;
+        state.currentContent = d.content || "";
+        el.viewerCopy.disabled = false;
+        el.viewerMeta.textContent =
+          d.path + " · " + fmtBytes(d.size) + " · " +
+          String(d.lines || 0) + " стр. · " +
+          (d.encoding || "utf-8") +
+          (d.mtime ? (" · " + d.mtime) : "");
+
+        if (d.truncated){
+          el.viewerBanner.hidden = false;
+          el.viewerBanner.textContent =
+            "Файл большой: показаны первые " + fmtBytes(d.shown_bytes) + " из " + fmtBytes(d.size) + ".";
+        }
+
+        var grid = document.createElement("div");
+        grid.className = "code-grid" + (state.wrap ? " wrap" : "");
+        grid.id = "viewerCodeGrid";
+
+        var lineCount = d.lines || 0;
+        var numsArr = new Array(lineCount);
+        for (var i = 0; i < lineCount; i++){
+          numsArr[i] = String(i + 1);
+        }
+        var preNums = document.createElement("pre");
+        preNums.className = "viewer-nums";
+        preNums.textContent = numsArr.join("\n");
+
+        var preCode = document.createElement("pre");
+        preCode.className = "viewer-text";
+        preCode.textContent = state.currentContent;
+
+        grid.appendChild(preNums);
+        grid.appendChild(preCode);
+        el.viewerBody.appendChild(grid);
+        el.viewerBody.scrollTop = 0;
+        el.viewerBody.scrollLeft = 0;
+      })
+      .catch(function(){
+        el.viewerBody.textContent = "";
+        var errBox = document.createElement("div");
+        errBox.className = "viewer-status err";
+        errBox.textContent = "Сетевая ошибка при чтении файла.";
+        el.viewerBody.appendChild(errBox);
+      });
+  }
+
+  function closeFileViewer(){
+    el.viewerBackdrop.hidden = true;
+    document.body.classList.remove("viewer-open");
+    state.currentContent = "";
+  }
+
+  function renderNode(node, q, depth){
+    if (!nodeMatches(node, q)) return null;
+    var li = document.createElement("li");
+    var row = document.createElement("div");
+    row.className = "row " + node.type + (node.backup ? " backup" : "");
+
+    var nameCell = document.createElement("div");
+    nameCell.className = "name-cell";
+
+    var twisty = document.createElement("span");
+    twisty.className = "twisty";
+
+    var isOpen = false;
+    var iconEl;
+    if (node.type === "dir"){
+      isOpen = q ? true : !!state.expanded[node.path];
+      twisty.textContent = isOpen ? "▾" : "▸";
+      iconEl = makeIcon(node.sensitive ? "lock" : (isOpen ? "dir-open" : "dir"), node.sensitive ? "icon-lock" : "icon-dir");
+    } else if (node.type === "symlink"){
+      twisty.textContent = "";
+      iconEl = makeIcon("symlink", "icon-sym");
+    } else {
+      twisty.textContent = "";
+      iconEl = makeIcon(node.sensitive ? "lock" : "file", fileIconClass(node));
+    }
+    nameCell.appendChild(twisty);
+    nameCell.appendChild(iconEl);
+
+    var label = document.createElement("span");
+    label.className = "label";
+    label.title = node.type === "file" ? ("Открыть: " + node.path) : node.path;
+    label.appendChild(makeHighlighted(node.name, q));
+    nameCell.appendChild(label);
+
+    if (node.type === "dir"){
+      var countBadge = document.createElement("span");
+      countBadge.className = "badge";
+      countBadge.textContent = String(node.files || 0) + " ф.";
+      nameCell.appendChild(countBadge);
+    } else if (node.ext){
+      var eb = document.createElement("span");
+      eb.className = "badge " + extClass(node.ext);
+      eb.textContent = node.ext;
+      nameCell.appendChild(eb);
+    } else if (node.type === "symlink"){
+      var sb = document.createElement("span");
+      sb.className = "badge";
+      sb.textContent = "symlink";
+      nameCell.appendChild(sb);
+    }
+
+    if (node.sensitive){
+      var lb = document.createElement("span");
+      lb.className = "badge lock";
+      lb.textContent = "защищён";
+      lb.title = "Содержимое файла/папки закрыто для просмотра";
+      nameCell.appendChild(lb);
+    }
+    if (node.error){
+      var erb = document.createElement("span");
+      erb.className = "badge err";
+      erb.textContent = node.error;
+      nameCell.appendChild(erb);
+    }
+
+    var sizeEl = document.createElement("span");
+    sizeEl.className = "meta-size";
+    sizeEl.textContent = node.type === "symlink" ? "—" : fmtBytes(node.size);
+
+    var dateEl = document.createElement("span");
+    dateEl.className = "meta-date";
+    dateEl.textContent = node.mtime || "";
+
+    row.appendChild(nameCell);
+    row.appendChild(sizeEl);
+    row.appendChild(dateEl);
+    li.appendChild(row);
+
+    if (node.type === "dir"){
+      row.addEventListener("click", function(){
+        state.expanded[node.path] = !state.expanded[node.path];
+        render();
+      });
+      if (isOpen && node.children && node.children.length){
+        var ul = document.createElement("ul");
+        for (var i = 0; i < node.children.length; i++){
+          var childEl = renderNode(node.children[i], q, depth + 1);
+          if (childEl) ul.appendChild(childEl);
+        }
+        if (ul.childNodes.length) li.appendChild(ul);
+      }
+    } else {
+      row.addEventListener("click", function(){
+        openFileViewer(node);
+      });
+    }
+    return li;
+  }
+
+  function render(){
+    if (!state.data || !state.data.tree) return;
+    el.treeCard.textContent = "";
+    var s = state.data.stats || {};
+    if (s.truncated){
+      var note = document.createElement("div");
+      note.className = "notice";
+      note.textContent = "Достигнут лимит записей (" + s.max_entries + "). Включи «Скрыть бэкапы» или «Скрыть кэш».";
+      el.treeCard.appendChild(note);
+    }
+    var ul = document.createElement("ul");
+    ul.className = "tree";
+    var q = (state.query || "").trim().toLowerCase();
+    var rootEl = renderNode(state.data.tree, q, 0);
+    if (rootEl){
+      ul.appendChild(rootEl);
+      el.treeCard.appendChild(ul);
+    } else {
+      var empty = document.createElement("div");
+      empty.className = "state";
+      empty.textContent = "Ничего не найдено по запросу «" + state.query + "».";
+      el.treeCard.appendChild(empty);
+    }
+  }
+
+  function collectDirs(node, out){
+    if (!node || node.type !== "dir") return;
+    out.push(node.path);
+    var ch = node.children || [];
+    for (var i = 0; i < ch.length; i++){
+      collectDirs(ch[i], out);
+    }
+  }
+
+  function loadTree(keepExpansion){
+    el.refreshBtn.disabled = true;
+    var url = "/api/code-tree?hide_backups=" + (state.hideBackups ? "1" : "0") +
+              "&hide_cache=" + (state.hideCache ? "1" : "0");
+    fetch(url, {credentials: "same-origin", cache: "no-store"})
+      .then(function(resp){
+        if (resp.status === 403){
+          throw new Error("Доступ закрыт: требуется полный ключ на главной странице.");
+        }
+        return resp.json().then(function(body){
+          if (!resp.ok || !body.ok){
+            throw new Error((body && body.error) || ("Ошибка сервера HTTP " + resp.status));
+          }
+          return body;
+        });
+      })
+      .then(function(body){
+        state.data = body;
+        el.rootPath.textContent = body.root || "/opt/portsec";
+        syncUnlockUI(!!body.unlocked, body.unlock_remaining_sec || 0);
+        var s = body.stats || {};
+        el.statDirs.textContent = String(s.dirs != null ? s.dirs : "—");
+        el.statFiles.textContent = String(s.files != null ? s.files : "—");
+        el.statSize.textContent = fmtBytes(s.total_bytes || 0);
+        el.updatedAt.textContent = "Скан: " + (body.generated_at || "—") + " · " + (body.elapsed_ms || 0) + " мс";
+        var hiddenInfo = [];
+        if (s.hidden_backups) hiddenInfo.push("бэкапов скрыто: " + s.hidden_backups);
+        if (s.hidden_cache) hiddenInfo.push("кэш скрыто: " + s.hidden_cache);
+        if (s.errors) hiddenInfo.push("ошибок доступа: " + s.errors);
+        el.metaInfo.textContent = "Нажми на файл для просмотра (защищённые файлы скрыты)" + (hiddenInfo.length ? " · " + hiddenInfo.join(" · ") : "");
+        if (!keepExpansion){
+          state.expanded = {".": true};
+        }
+        render();
+      })
+      .catch(function(err){
+        el.treeCard.textContent = "";
+        var box = document.createElement("div");
+        box.className = "state err";
+        box.textContent = err.message || "Не удалось загрузить дерево кода";
+        el.treeCard.appendChild(box);
+      })
+      .then(function(){
+        el.refreshBtn.disabled = false;
+      });
+  }
+
+  function syncToggle(btn, active){
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  }
+
+  el.searchInput.addEventListener("input", function(){
+    state.query = el.searchInput.value;
+    render();
+  });
+  el.toggleBackups.addEventListener("click", function(){
+    state.hideBackups = !state.hideBackups;
+    syncToggle(el.toggleBackups, state.hideBackups);
+    loadTree(true);
+  });
+  el.toggleCache.addEventListener("click", function(){
+    state.hideCache = !state.hideCache;
+    syncToggle(el.toggleCache, state.hideCache);
+    loadTree(true);
+  });
+  el.expandAll.addEventListener("click", function(){
+    if (!state.data || !state.data.tree) return;
+    var paths = [];
+    collectDirs(state.data.tree, paths);
+    for (var i = 0; i < paths.length; i++) state.expanded[paths[i]] = true;
+    render();
+  });
+  el.collapseAll.addEventListener("click", function(){
+    state.expanded = {".": true};
+    render();
+  });
+  el.refreshBtn.addEventListener("click", function(){
+    loadTree(true);
+  });
+  el.scaleDown.addEventListener("click", function(){
+    applyScale(state.scale - SCALE_STEP);
+  });
+  el.scaleUp.addEventListener("click", function(){
+    applyScale(state.scale + SCALE_STEP);
+  });
+  el.scaleReset.addEventListener("click", function(){
+    applyScale(1);
+  });
+
+  el.viewerClose.addEventListener("click", closeFileViewer);
+  el.viewerBackdrop.addEventListener("click", function(e){
+    if (e.target === el.viewerBackdrop) closeFileViewer();
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.key === "Escape" || e.keyCode === 27) && !el.viewerBackdrop.hidden){
+      closeFileViewer();
+    }
+  });
+  el.viewerCopy.addEventListener("click", function(){
+    if (!state.currentContent) return;
+    copyText(state.currentContent).then(function(){
+      var prev = el.viewerCopy.textContent;
+      el.viewerCopy.textContent = "Скопировано";
+      window.setTimeout(function(){
+        el.viewerCopy.textContent = prev;
+      }, 1200);
+    });
+  });
+  el.viewerWrap.addEventListener("click", function(){
+    state.wrap = !state.wrap;
+    syncToggle(el.viewerWrap, state.wrap);
+    var grid = document.getElementById("viewerCodeGrid");
+    if (grid) grid.classList.toggle("wrap", state.wrap);
+  });
+  el.viewerBg.addEventListener("click", function(){
+    state.solidBg = !state.solidBg;
+    syncToggle(el.viewerBg, state.solidBg);
+    el.viewerDialog.classList.toggle("solid", state.solidBg);
+  });
+
+  var unlockTimerId = null;
+  var unlockRemaining = 0;
+  var elUnlock = {
+    bar: document.getElementById("unlockBar"),
+    label: document.getElementById("unlockLabel"),
+    input: document.getElementById("unlockInput"),
+    btn: document.getElementById("unlockBtn"),
+    lockBtn: document.getElementById("lockBtn"),
+    timer: document.getElementById("unlockTimer"),
+    msg: document.getElementById("unlockMsg")
+  };
+
+  function fmtDuration(sec){
+    var s = Math.max(0, Number(sec) || 0);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return String(m) + "м " + (r < 10 ? "0" : "") + String(r) + "с";
+  }
+
+  function stopUnlockTicker(){
+    if (unlockTimerId !== null){
+      window.clearInterval(unlockTimerId);
+      unlockTimerId = null;
+    }
+  }
+
+  function syncUnlockUI(unlocked, remainingSec){
+    unlockRemaining = Math.max(0, Number(remainingSec) || 0);
+    stopUnlockTicker();
+    if (unlocked && unlockRemaining > 0){
+      elUnlock.bar.classList.add("active");
+      elUnlock.label.textContent = "ДОСТУП: ПОЛНЫЙ (1Ч)";
+      elUnlock.lockBtn.hidden = false;
+      elUnlock.timer.textContent = "Осталось: " + fmtDuration(unlockRemaining);
+      unlockTimerId = window.setInterval(function(){
+        unlockRemaining -= 1;
+        if (unlockRemaining <= 0){
+          stopUnlockTicker();
+          syncUnlockUI(false, 0);
+          loadTree(true);
+          return;
+        }
+        elUnlock.timer.textContent = "Осталось: " + fmtDuration(unlockRemaining);
+      }, 1000);
+    } else {
+      elUnlock.bar.classList.remove("active");
+      elUnlock.label.textContent = "ДОСТУП: БАЗОВЫЙ (1Ч)";
+      elUnlock.lockBtn.hidden = true;
+      elUnlock.timer.textContent = "";
+    }
+  }
+
+  function submitUnlock(code){
+    elUnlock.msg.textContent = "";
+    elUnlock.btn.disabled = true;
+    fetch("/api/code-tree/unlock", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code: code || ""})
+    })
+      .then(function(resp){
+        return resp.json().then(function(body){
+          return {status: resp.status, ok: resp.ok, body: body};
+        }).catch(function(){
+          return {status: resp.status, ok: false, body: {error: "Ошибка HTTP " + resp.status}};
+        });
+      })
+      .then(function(res){
+        if (!res.ok || !res.body || !res.body.ok){
+          elUnlock.msg.textContent = (res.body && res.body.error) || "Ключ не принят";
+          return;
+        }
+        elUnlock.input.value = "";
+        syncUnlockUI(!!res.body.unlocked, res.body.remaining_sec || 0);
+        loadTree(true);
+      })
+      .catch(function(){
+        elUnlock.msg.textContent = "Сетевая ошибка";
+      })
+      .then(function(){
+        elUnlock.btn.disabled = false;
+      });
+  }
+
+  elUnlock.btn.addEventListener("click", function(){
+    submitUnlock(elUnlock.input.value);
+  });
+  elUnlock.input.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.keyCode === 13){
+      e.preventDefault();
+      submitUnlock(elUnlock.input.value);
+    }
+  });
+  elUnlock.lockBtn.addEventListener("click", function(){
+    submitUnlock("");
+  });
+
+  loadTree(false);
+}());
+</script>
+
+<style id="satoru-audit-css">.satoru-btn{position:fixed;right:26px;bottom:26px;z-index:9999;width:clamp(78px,6vw,112px);height:clamp(78px,6vw,112px);border-radius:50%;display:block;overflow:hidden;text-indent:-9999px;text-decoration:none;background:#1a0033 url("/static/portsec2-solar-r4/satoru.jpg") center/cover no-repeat;border:2.5px solid #e066ff;box-shadow:0 0 18px #b829ff,0 0 42px #7a00ff,inset 0 0 14px rgba(240,158,255,.55);transition:transform .2s,box-shadow .2s;animation:satoruPulse 2.8s ease-in-out infinite;}.satoru-btn:hover{transform:scale(1.12);box-shadow:0 0 28px #e066ff,0 0 64px #9d00ff;}@keyframes satoruPulse{0%,100%{box-shadow:0 0 16px #b829ff,0 0 36px #7a00ff;}50%{box-shadow:0 0 28px #e066ff,0 0 60px #a200ff;}}</style><a href="/audit" class="satoru-btn" title="Сатору — Журнал команд (180 дней)">Сатору</a>
+</body>
+</html>
+
+<style>/* ROOM5_WHITE_NEON */
+body, .tree, .tree-label, .tree-node, .file-name, .dir-name, .title, h1, h2, h3, input, button { color: #ffffff !important; text-shadow: 0 0 6px rgba(255,255,255,0.85), 0 0 16px rgba(220,245,255,0.55) !important; }
+</style>

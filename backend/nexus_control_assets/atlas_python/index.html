@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="__ATLAS_CSRF__">
+<title>NETWORK ATLAS · Python Edition | PORTSEC // ASTRA</title>
+<link rel="stylesheet" href="/nexus-control/gojo/python/assets/editor.css"></head>
+<body>
+<header class="top"><div><span class="eyebrow">PORTSEC // ASTRA · NEXUS GOJO</span><h1>NETWORK ATLAS <span class="accent">PYTHON</span></h1></div>
+<div class="top-actions"><span class="server-state" id="connection">Загрузка…</span><a class="button plain" href="/nexus-control/gojo">Старый редактор</a><a class="button plain" href="/nexus-control">NEXUS</a></div></header>
+<div class="layout">
+<aside class="sidebar diagrams"><div class="section-head"><h2>Схемы <small>SQLite</small></h2><button type="button" class="button primary" id="newDiagram">+ Создать</button></div>
+<div class="tools"><button type="button" id="importLegacy" class="button">Из браузера</button><button type="button" id="importFile" class="button">Импорт JSON</button><input id="importInput" type="file" accept=".json,application/json" hidden>
+<a class="button" href="/nexus-control/gojo/python/api/export">Резервная копия</a></div>
+<div id="diagramList" class="diagram-list" aria-label="Список схем"></div><div class="footnote">Старые схемы и файлы браузера не удаляются. Перенос — только вручную.</div></aside>
+<main class="workspace"><div class="toolbar"><strong id="currentName">Выбери схему</strong><span class="sep"></span><button type="button" class="button" id="linkMode">Связать</button><button type="button" class="button" id="addText">+ Текст</button><button type="button" class="button" id="addZone">+ Область</button><button type="button" class="button" id="undo">↶</button><button type="button" class="button" id="redo">↷</button><button type="button" class="button" id="zoomOut">−</button><button type="button" class="button" id="zoomIn">+</button><button type="button" class="button" id="fit">Вся схема</button><button type="button" class="button primary" id="save">Сохранить</button></div>
+<div class="canvas-box" id="canvasWrap"><svg id="scene" role="img" aria-label="Редактируемая сетевая схема" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#101d30" /></svg><div id="placeholder">Создай или выбери схему слева</div></div><div class="status"><span id="status">Готово к работе</span><span id="count"></span></div></main>
+<aside class="sidebar right"><div class="section-head"><h2>Каталог <small>114 типов</small></h2></div><input type="search" id="deviceSearch" placeholder="Поиск устройства" aria-label="Поиск устройства"><div id="devicePalette" class="palette"></div>
+<div class="section-head properties-title"><h2>Свойства</h2><button type="button" class="button danger" id="deleteSelected">Удалить</button></div><div id="propsEmpty" class="muted">Нажми значок устройства или линию на схеме.</div>
+<form id="props" hidden autocomplete="off"><label>Название<input id="propName" maxlength="800"></label><label id="rowType">Тип<select id="propType"></select></label><label id="rowIP">IP<input id="propIP" maxlength="80"></label><label id="rowMAC">MAC<input id="propMAC" maxlength="40"></label><label id="rowVLAN">VLAN<input id="propVLAN" maxlength="120"></label><label id="rowNote">Описание<textarea id="propNote" maxlength="200" rows="2"></textarea></label><label id="rowLinkType">Соединение<select id="propLinkKind"><option value="copper">Медь</option><option value="fiber">Оптика</option><option value="trunk">Trunk</option><option value="backup">Резерв</option><option value="logical">Логическое</option><option value="down">Нет связи</option></select></label><button type="submit" class="button primary">Применить</button></form></aside>
+</div><script src="/nexus-control/gojo/python/assets/editor.js" defer></script></body></html>

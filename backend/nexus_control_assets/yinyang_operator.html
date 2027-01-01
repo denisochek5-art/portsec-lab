@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NEXUS CONTROL · ИНЬ-ЯН</title><link rel="stylesheet" href="/nexus-control/assets/yinyang_operator.css?v=r9audit1"><script src="/nexus-control/assets/yinyang_operator.js?v=r9audit1" defer></script></head><body>
+<svg class="yy-atmosphere" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="yy-blue"><stop stop-color="#0a458b" stop-opacity=".05"/><stop offset=".48" stop-color="#43bfff"/><stop offset="1" stop-color="#a9eaff" stop-opacity=".1"/></linearGradient><linearGradient id="yy-gold"><stop stop-color="#ffedac" stop-opacity=".1"/><stop offset=".55" stop-color="#ffa83b"/><stop offset="1" stop-color="#9c3d03" stop-opacity=".06"/></linearGradient><filter id="yy-glow"><feGaussianBlur stdDeviation="17"/></filter></defs><g fill="none"><path d="M-100 560 Q-35 190 400 80 T700 -60" stroke="url(#yy-blue)" stroke-width="45" filter="url(#yy-glow)" opacity=".8"/><path d="M-100 560 Q-35 190 400 80 T700 -60" stroke="url(#yy-blue)" stroke-width="2"/><path d="M-40 610 Q80 100 450 100 T710 -80" stroke="url(#yy-blue)" stroke-width="1" opacity=".6"/><path d="M1700 570 Q1580 180 1210 70 T900 -60" stroke="url(#yy-gold)" stroke-width="45" filter="url(#yy-glow)" opacity=".8"/><path d="M1700 570 Q1580 180 1210 70 T900 -60" stroke="url(#yy-gold)" stroke-width="2"/><path d="M1650 650 Q1510 100 1150 90 T870 -80" stroke="url(#yy-gold)" opacity=".6"/><path d="M-60 770 Q270 990 650 825 T1500 870" stroke="url(#yy-blue)" stroke-width="30" filter="url(#yy-glow)" opacity=".55"/><path d="M100 920 Q600 770 1000 850 T1650 740" stroke="url(#yy-gold)" stroke-width="35" filter="url(#yy-glow)" opacity=".55"/></g></svg>
+<div id="nxc-shell" class="nxc-shell" data-ui-build="YINYANG_R9_AUDIT" data-edit-mode="off">
+<header class="nxc-top">
+  <button type="button" id="yy-gojo-toggle" class="nxc-gojo-toggle" aria-pressed="false" title="Режим редактирования" aria-label="Режим редактирования">
+    <span class="yy-gojo-ring"></span>
+    <svg class="yy-gojo-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="yyGojoBlue" x1="0" x2="1">
+          <stop offset="0" stop-color="#56d7ff"/>
+          <stop offset="1" stop-color="#dff6ff"/>
+        </linearGradient>
+        <linearGradient id="yyGojoGold" x1="0" x2="1">
+          <stop offset="0" stop-color="#ffd777"/>
+          <stop offset="1" stop-color="#ff9e34"/>
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="28" fill="#0e1621" stroke="url(#yyGojoBlue)" stroke-width="2.2"/>
+      <path d="M32 8a24 24 0 0 1 0 48a12 12 0 0 1 0-24a12 12 0 0 0 0-24" fill="url(#yyGojoBlue)" opacity=".92"/>
+      <path d="M32 8a24 24 0 0 1 0 48a12 12 0 0 1 0-24a12 12 0 0 0 0-24" fill="#0a1118"/>
+      <path d="M32 8a24 24 0 0 1 0 48a12 12 0 0 1 0-24a12 12 0 0 0 0-24" fill="none" stroke="url(#yyGojoGold)" stroke-width="1.4" opacity=".9"/>
+      <circle cx="32" cy="20" r="5.2" fill="url(#yyGojoGold)"/>
+      <circle cx="32" cy="44" r="5.2" fill="#ebfaff"/>
+      <path d="M17 31h30" stroke="#d9f5ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <path d="M20 26c4-4 20-4 24 0" stroke="#78dfff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75"/>
+    </svg>
+    <span class="yy-gojo-caption">EDIT</span>
+  </button>
+  <div class="yy-brand-wrap">
+    <div class="yy-brand"><svg viewBox="0 0 60 60" width="48" height="48" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#effaff"/><path d="M30 2 A28 28 0 0 1 30 58 A14 14 0 0 1 30 30 A14 14 0 0 0 30 2" fill="#0a101a"/><circle cx="30" cy="16" r="5" fill="#0a101a"/><circle cx="30" cy="44" r="5" fill="#effaff"/></svg><div class="yy-brand-copy"><strong>YINYANG CONTROL</strong><span>ИНЬ-ЯН · NETWORK CONTROL</span></div></div>
+  </div>
+  <button type="button" id="nxc-close" class="nxc-outline">× Закрыть</button>
+</header>
+<main class="nxc-columns" id="nxc-columns">
+  <aside class="yy-context">
+    <section class="nxc-pane nxc-sites">
+      <div class="nxc-pane-head"><h2>Объекты</h2><button class="nxc-btn yy-plus" id="nxc-add-site" title="Добавить объект" aria-label="Добавить объект">＋</button></div>
+      <div id="nxc-sites" class="nxc-stack"></div>
+    </section>
+    <section class="nxc-pane nxc-groups">
+      <div class="nxc-pane-head"><h2 id="nxc-groups-title">Группы / этажи</h2><button class="nxc-btn yy-plus" id="nxc-add-group" title="Добавить группу / этаж" aria-label="Добавить группу / этаж">＋</button></div>
+      <div id="nxc-groups" class="nxc-stack"></div>
+      <div class="nxc-group-toolbar"><button id="nxc-group-edit" title="Переименовать" aria-label="Переименовать группу">✎</button><button id="nxc-group-up" title="Выше" aria-label="Выше">↑</button><button id="nxc-group-down" title="Ниже" aria-label="Ниже">↓</button><button id="nxc-group-delete" class="danger" title="Удалить группу" aria-label="Удалить группу">×</button></div>
+    </section>
+  </aside>
+  <section class="nxc-pane nxc-devices yy-devices-main">
+    <div class="nxc-pane-head yy-device-head"><div class="yy-head-copy"><h2 id="nxc-devices-title">Коммутаторы</h2></div><div class="nxc-pane-actions"><input id="yy-search" type="search" placeholder="Поиск" aria-label="Поиск коммутатора"><button class="nxc-btn" id="nxc-create-device">＋ Добавить коммутатор</button></div></div>
+    <div class="yy-table-wrap"><table class="yy-table"><thead><tr><th>Коммутатор</th><th>IP-адрес</th><th>Производитель</th><th>Группа / этаж</th><th>Действия</th></tr></thead><tbody id="nxc-device-list"></tbody></table></div>
+    <div id="nxc-device-toolbar"><button class="nxc-outline" id="nxc-assign-device">→ Переместить существующий</button><button id="nxc-remove-device" class="nxc-outline">Убрать из группы</button><button id="nxc-reassign-device" class="nxc-outline">→ Переместить</button></div>
+    <div class="yy-count"><span id="yy-sites-count">— объектов</span><span id="yy-devices-count">— коммутаторов</span><span id="yy-visible-count">— показано</span></div>
+  </section>
+</main>
+<div id="nxc-banner" role="status" aria-live="polite"></div>
+
+<div id="nxc-overlay" class="nxc-overlay" hidden><div class="nxc-dialog" role="dialog" aria-modal="true" aria-labelledby="nxc-dialog-title"><h3 id="nxc-dialog-title"></h3><form id="nxc-dialog-form"><div id="nxc-dialog-fields"></div><div id="nxc-dialog-error" class="nxc-dialog-error" role="alert" hidden></div><div class="nxc-actions"><button type="button" id="nxc-cancel" class="nxc-outline">Отмена</button><button type="submit" class="nxc-btn">Сохранить</button></div></form></div></div>
+</div></body></html>
